@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import { useEffect } from "react";
-import { useGSAPTimeline } from "./useGSAPTimeline";
-import { gsap, createSplitText } from "@/shared/lib/gsap/plugins";
+import { useEffect } from 'react';
+import { useGSAPTimeline } from './useGSAPTimeline';
+import { gsap, createSplitText } from '@/shared/lib/gsap/plugins';
 import {
   ANIMATION_CONFIG,
   INITIAL_TRANSFORMS,
-} from "../config/animation-config";
+} from '../config/animation-config';
 import {
   calculateCenterPosition,
   setMaskOverflow,
-} from "@/shared/lib/gsap/utils";
+} from '@/shared/lib/gsap/utils';
 
 export function usePreloaderAnimation() {
   const timelineRef = useGSAPTimeline({
@@ -24,16 +24,16 @@ export function usePreloaderAnimation() {
 
     // === SPLIT TEXT ===
     const splitPreloaderHeader = createSplitText(
-      ".preloader-header a",
-      "chars",
-      "char"
+      '.preloader-header a',
+      'chars',
+      'char'
     );
     const splitPreloaderCopy = createSplitText(
-      ".preloader-copy p",
-      "lines",
-      "line"
+      '.preloader-copy p',
+      'lines',
+      'line'
     );
-    const splitHeader = createSplitText(".header-row h1", "lines", "line");
+    const splitHeader = createSplitText('.header-row h1', 'lines', 'line');
 
     const chars = splitPreloaderHeader.chars;
     const lines = splitPreloaderCopy.lines;
@@ -41,7 +41,6 @@ export function usePreloaderAnimation() {
     const initialChar = chars[0];
     const lastChar = chars[chars.length - 1];
 
-    // === SETUP INICIAL ===
     chars.forEach((char, index) => {
       gsap.set(char, {
         yPercent:
@@ -55,22 +54,20 @@ export function usePreloaderAnimation() {
     gsap.set(headerLines, { yPercent: INITIAL_TRANSFORMS.lineHidden.yPercent });
 
     const preloaderImages = gsap.utils.toArray<HTMLElement>(
-      ".preloader-images .img"
+      '.preloader-images .img'
     );
     const preloaderImagesInner = gsap.utils.toArray<HTMLElement>(
-      ".preloader-images .img img"
+      '.preloader-images .img img'
     );
 
-    // === TIMELINE DE ANIMAÇÃO ===
-
     // 1. Barra de Progresso
-    tl.to(".progress-bar", {
+    tl.to('.progress-bar', {
       scaleX: 1,
       duration: ANIMATION_CONFIG.durations.progressBar,
       ease: ANIMATION_CONFIG.ease.powerInOut,
     })
-      .set(".progress-bar", { transformOrigin: "right" })
-      .to(".progress-bar", {
+      .set('.progress-bar', { transformOrigin: 'right' })
+      .to('.progress-bar', {
         scaleX: 0,
         duration: ANIMATION_CONFIG.durations.progressBarFade,
         ease: ANIMATION_CONFIG.ease.powerIn,
@@ -86,7 +83,7 @@ export function usePreloaderAnimation() {
           ease: ANIMATION_CONFIG.ease.hop,
           delay: index * ANIMATION_CONFIG.timing.imageStagger,
         },
-        "-=5"
+        '-=5'
       );
     });
 
@@ -99,7 +96,7 @@ export function usePreloaderAnimation() {
           ease: ANIMATION_CONFIG.ease.hop,
           delay: index * ANIMATION_CONFIG.timing.imageStagger,
         },
-        "-=5.25"
+        '-=5.25'
       );
     });
 
@@ -112,7 +109,7 @@ export function usePreloaderAnimation() {
         ease: ANIMATION_CONFIG.ease.hop,
         stagger: ANIMATION_CONFIG.timing.textStagger,
       },
-      "-=5.5"
+      '-=5.5'
     );
 
     // 4. Header Caracteres (entrada)
@@ -124,30 +121,30 @@ export function usePreloaderAnimation() {
         ease: ANIMATION_CONFIG.ease.hop,
         stagger: ANIMATION_CONFIG.timing.charStagger,
       },
-      "-=5"
+      '-=5'
     );
 
     // 5. Esconder Imagens
     tl.to(
-      ".preloader-images",
+      '.preloader-images',
       {
         clipPath: INITIAL_TRANSFORMS.preloaderClip.hidden,
         duration: ANIMATION_CONFIG.durations.imageReveal,
         ease: ANIMATION_CONFIG.ease.hop,
       },
-      "-=1.5"
+      '-=1.5'
     );
 
     // 6. Esconder Texto
     tl.to(
       lines,
       {
-        y: "-125%",
+        y: '-125%',
         duration: ANIMATION_CONFIG.durations.textReveal,
         ease: ANIMATION_CONFIG.ease.hop,
         stagger: ANIMATION_CONFIG.timing.textStagger,
       },
-      "-=2"
+      '-=2'
     );
 
     // 7. Header Caracteres (saída + centralização)
@@ -166,22 +163,24 @@ export function usePreloaderAnimation() {
         delay: 0.5,
         onStart: () => {
           // Permitir overflow nos caracteres inicial/final
-          setMaskOverflow(initialChar as HTMLElement, "visible");
-          setMaskOverflow(lastChar as HTMLElement, "visible");
+          setMaskOverflow(initialChar as HTMLElement, 'visible');
+          setMaskOverflow(lastChar as HTMLElement, 'visible');
 
           // Centralizar caracteres
           gsap.to([initialChar, lastChar], {
             duration: ANIMATION_CONFIG.durations.charAnimation,
             ease: ANIMATION_CONFIG.ease.hop,
             delay: 0.5,
+            letterSpacing: '5rem',
             x: (i: number) => {
               const element = i === 0 ? initialChar : lastChar;
               return calculateCenterPosition(element as HTMLElement);
             },
+
             onComplete: () => {
-              gsap.set(".preloader-header", { mixBlendMode: "difference" });
-              gsap.to(".preloader-header", {
-                y: "2rem",
+              gsap.set('.preloader-header', { mixBlendMode: 'difference' });
+              gsap.to('.preloader-header', {
+                y: '2rem',
                 scale: 0.35,
                 duration: ANIMATION_CONFIG.durations.preloaderExit,
                 ease: ANIMATION_CONFIG.ease.hop,
@@ -190,39 +189,39 @@ export function usePreloaderAnimation() {
           });
         },
       },
-      "-=2.5"
+      '-=2.5'
     );
 
     // 8. Preloader Exit
     tl.to(
-      ".preloader",
+      '.preloader',
       {
         clipPath: INITIAL_TRANSFORMS.preloaderClip.hidden,
         duration: ANIMATION_CONFIG.durations.preloaderExit,
         ease: ANIMATION_CONFIG.ease.hop,
       },
-      "-=0.5"
+      '-=0.5'
     );
 
     // 9. Hero Reveal
     tl.to(
-      ".header-row .line",
+      '.header-row .line',
       {
         yPercent: 0,
         duration: ANIMATION_CONFIG.durations.heroReveal,
         ease: ANIMATION_CONFIG.ease.powerOut,
         stagger: ANIMATION_CONFIG.timing.textStagger,
       },
-      "-=0.75"
+      '-=0.75'
     ).to(
-      ".divider",
+      '.divider',
       {
         scaleX: 1,
         duration: ANIMATION_CONFIG.durations.heroReveal,
         ease: ANIMATION_CONFIG.ease.powerOut,
         stagger: ANIMATION_CONFIG.timing.textStagger,
       },
-      "<"
+      '<'
     );
 
     // Cleanup

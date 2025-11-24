@@ -1,23 +1,20 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-/* Tailwind v4: Configuração via CSS @theme */
+::selection {
+  background-color: #bbff65;
+  color: #fff;
+}
 @theme {
-  /* Fonts */
-  --font-family-manrope: "Manrope", sans-serif;
-  --font-family-agdasima: "Agdasima", sans-serif;
-
-  /* Colors */
-  --color-light: #fff;
+  --font-family-manrope: 'Manrope', sans-serif;
+  --font-family-agdasima: 'Agdasima', sans-serif;
+  --color-light: #f6f4f0;
   --color-dark: #000;
-
-  /* Font Sizes Customizados */
   --font-size-hero: 8rem;
   --font-size-header-desktop: 7.5rem;
   --font-size-header-mobile: 4rem;
   --font-size-hero-mobile: 2rem;
 }
 
-/* Reset Global */
 * {
   margin: 0;
   padding: 0;
@@ -37,12 +34,13 @@ img {
   object-fit: cover;
 }
 
-/* Base Styles */
+/* ✅ HERO HEADINGS - Espaçamento AMPLO (como na imagem) */
 h1 {
   text-transform: uppercase;
   font-size: var(--font-size-hero);
   line-height: 1;
-  letter-spacing: -0.5rem;
+  letter-spacing: 0.2rem; /* ✅ POSITIVO = letras espaçadas */
+  font-weight: 700; /* ✅ Bold para dar peso */
 }
 
 p {
@@ -52,29 +50,30 @@ p {
   font-weight: 550;
 }
 
+/* ✅ HEADER PRELOADER (DZ) - Espaçamento normal */
 a {
   text-decoration: none;
   text-transform: uppercase;
   color: var(--color-light);
   font-family: var(--font-family-agdasima);
   font-size: var(--font-size-header-desktop);
-  font-weight: 600;
+  font-weight: 700; /* ✅ Bold */
   line-height: 0.9;
   display: block;
+  letter-spacing: 0.9rem !important;
 }
 
-/* Classes para GSAP SplitText */
 .char-mask,
 .line-mask {
   display: inline-block;
   overflow: hidden;
 }
 
-/* Responsive */
+/* ✅ RESPONSIVE */
 @media (max-width: 1000px) {
   h1 {
     font-size: var(--font-size-hero-mobile);
-    letter-spacing: 0;
+    letter-spacing: 0.1rem; /* ✅ Menos espaço no mobile */
   }
 
   .preloader-images {
@@ -93,5 +92,6 @@ a {
 
   .preloader-header a {
     font-size: var(--font-size-header-mobile);
+    letter-spacing: 0.05rem;
   }
 }

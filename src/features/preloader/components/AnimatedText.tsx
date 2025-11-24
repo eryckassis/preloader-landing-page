@@ -1,15 +1,18 @@
-// Componente de texto animado (descrição e header)
-"use client";
+'use client';
 
 export function PreloaderHeader() {
   return (
-    <div className="preloader-header fixed z-20 flex w-full translate-y-[60svh] items-center justify-center origin-top">
+    <div className="preloader-header fixed z-20 flex w-full origin-top translate-y-[60svh] items-center justify-center">
       <a
         href="#"
-        className="block font-agdasima text-[7.5rem] font-semibold uppercase leading-[0.9] text-white"
-        style={{ willChange: "transform" }}
+        className="font-agdasima block text-[7.5rem] leading-[0.9] text-white uppercase"
+        style={{
+          letterSpacing: '1.4rem' /* ✅ Espaçamento leve */,
+          fontWeight: 700 /* ✅ Bold */,
+          willChange: 'transform',
+        }}
       >
-        Nordic Studio
+        Nordic Studios
       </a>
     </div>
   );
