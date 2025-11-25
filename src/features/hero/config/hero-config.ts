@@ -1,11 +1,11 @@
 export const HERO_CONTENT = [
   {
     text: 'A Vision',
-    image: '/card1.jpg',
+    image: '/card11.jpg',
   },
   {
     text: 'Captured Through',
-    image: '/card2.jpg',
+    image: '/card22.jpg',
   },
   {
     text: 'Nordic Studio',
